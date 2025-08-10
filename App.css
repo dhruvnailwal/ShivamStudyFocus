@@ -1,0 +1,159 @@
+.App {
+  text-align: center;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Enhanced Pomodoro Section Styling */
+.pomodoro-section {
+  position: relative;
+}
+
+.pomodoro-section button {
+  position: relative;
+  overflow: hidden;
+}
+
+.pomodoro-section button:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s;
+}
+
+.pomodoro-section button:hover:before {
+  left: 100%;
+}
+
+/* Fullscreen overlay styles */
+.flipclock-timer-container.fullscreen-mode {
+  backdrop-filter: blur(10px);
+  animation: fadeInFullscreen 0.5s ease-out;
+}
+
+@keyframes fadeInFullscreen {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+
+/* Default theme variables (Light mode) */
+:root {
+  --theme-background: #ffffff;
+  --theme-surface: #f8fafc;
+  --theme-text: #1e293b;
+  --theme-text-secondary: #64748b;
+  --theme-border: #e2e8f0;
+  --theme-accent: #4f46e5;
+  
+  /* Pomodoro mode gradients */
+  --work-gradient: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  --short-break-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  --long-break-gradient: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+}
+
+/* Dark theme */
+[data-theme="dark"] {
+  --theme-background: #0f172a;
+  --theme-surface: #1e293b;
+  --theme-text: #f1f5f9;
+  --theme-text-secondary: #94a3b8;
+  --theme-border: #334155;
+  --theme-accent: #60a5fa;
+  
+  --work-gradient: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+  --short-break-gradient: linear-gradient(135deg, #059669 0%, #047857 100%);
+  --long-break-gradient: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+}
+
+/* Ocean theme */
+[data-theme="ocean"] {
+  --theme-background: #0c4a6e;
+  --theme-surface: #075985;
+  --theme-text: #f0f9ff;
+  --theme-text-secondary: #7dd3fc;
+  --theme-border: #0369a1;
+  --theme-accent: #0284c7;
+  
+  --work-gradient: linear-gradient(135deg, #0891b2 0%, #0e7490 100%);
+  --short-break-gradient: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  --long-break-gradient: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+}
+
+/* Forest theme */
+[data-theme="forest"] {
+  --theme-background: #064e3b;
+  --theme-surface: #065f46;
+  --theme-text: #f0fdf4;
+  --theme-text-secondary: #86efac;
+  --theme-border: #059669;
+  --theme-accent: #047857;
+  
+  --work-gradient: linear-gradient(135deg, #059669 0%, #047857 100%);
+  --short-break-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  --long-break-gradient: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+}
+
+/* Apply theme colors to body and common elements */
+body {
+  background-color: var(--theme-background);
+  color: var(--theme-text);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Theme-aware classes */
+.theme-surface {
+  background-color: var(--theme-surface);
+  border-color: var(--theme-border);
+}
+
+.theme-text {
+  color: var(--theme-text);
+}
+
+.theme-text-secondary {
+  color: var(--theme-text-secondary);
+}

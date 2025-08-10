@@ -1,0 +1,64 @@
+/* Default theme variables (light mode) */
+:root {
+    --theme-primary: #4f46e5;
+    --theme-background: #ffffff;
+    --theme-surface: #f8fafc;
+    --theme-text: #1e293b;
+    --theme-textSecondary: #64748b;
+    --theme-border: #e2e8f0;
+    --theme-error: #ef4444;
+    --theme-success: #10b981;
+    --theme-warning: #f59e0b;
+    --theme-info: #3b82f6;
+  }
+  
+  /* Theme-specific color schemes for Pomodoro modes */
+  .theme-light {
+    --work-gradient: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    --short-break-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    --long-break-gradient: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  }
+  
+  .theme-dark {
+    --work-gradient: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+    --short-break-gradient: linear-gradient(135deg, #059669 0%, #047857 100%);
+    --long-break-gradient: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  }
+  
+  .theme-ocean {
+    --work-gradient: linear-gradient(135deg, #0891b2 0%, #0e7490 100%);
+    --short-break-gradient: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    --long-break-gradient: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+  }
+  
+  .theme-forest {
+    --work-gradient: linear-gradient(135deg, #059669 0%, #047857 100%);
+    --short-break-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    --long-break-gradient: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  }
+  
+  /* Apply theme colors to body */
+  body {
+    background-color: var(--theme-background);
+    color: var(--theme-text);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  
+  /* Theme-aware component styles */
+  .theme-surface {
+    background-color: var(--theme-surface);
+    color: var(--theme-text);
+  }
+  
+  .theme-border {
+    border-color: var(--theme-border);
+  }
+  
+  .theme-text {
+    color: var(--theme-text);
+  }
+  
+  .theme-text-secondary {
+    color: var(--theme-textSecondary);
+  }
+  
